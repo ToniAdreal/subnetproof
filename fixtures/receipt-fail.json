@@ -1,0 +1,118 @@
+{
+  "tool": "subnetproof",
+  "receipt_version": 1,
+  "target": "mock-miner(seed=42, faults=['missing_field', 'inconsistent', 'slow'])",
+  "prompt": "What is the capital of France?",
+  "samples": [
+    {
+      "status": 200,
+      "body": {
+        "miner_uid": 17,
+        "subnet_netuid": 1,
+        "prompt": "What is the capital of France?",
+        "answer": "The capital of France is Paris.",
+        "tokens": 9,
+        "latency_ms": 917.51
+      },
+      "elapsed_ms": 917.51
+    },
+    {
+      "status": 200,
+      "body": {
+        "miner_uid": 17,
+        "subnet_netuid": 1,
+        "prompt": "What is the capital of France?",
+        "answer": "The capital of France is Lyon.",
+        "tokens": 9,
+        "latency_ms": 1415.53
+      },
+      "elapsed_ms": 1415.53
+    },
+    {
+      "status": 200,
+      "body": {
+        "miner_uid": 17,
+        "subnet_netuid": 1,
+        "prompt": "What is the capital of France?",
+        "answer": "The capital of France is Paris.",
+        "tokens": 9,
+        "latency_ms": 960.86
+      },
+      "elapsed_ms": 960.86
+    },
+    {
+      "status": 200,
+      "body": {
+        "miner_uid": 17,
+        "subnet_netuid": 1,
+        "prompt": "What is the capital of France?",
+        "answer": "The capital of France is Lyon.",
+        "tokens": 9,
+        "latency_ms": 1053.05
+      },
+      "elapsed_ms": 1053.05
+    },
+    {
+      "status": 200,
+      "body": {
+        "miner_uid": 17,
+        "subnet_netuid": 1,
+        "prompt": "What is the capital of France?",
+        "answer": "The capital of France is Paris.",
+        "tokens": 9,
+        "latency_ms": 1039.19
+      },
+      "elapsed_ms": 1039.19
+    }
+  ],
+  "checks": [
+    {
+      "name": "schema",
+      "passed": true,
+      "expected": "all sample bodies are JSON objects with correctly typed fields",
+      "actual": "0 schema problem(s)",
+      "detail": "all bodies well-typed"
+    },
+    {
+      "name": "field_completeness",
+      "passed": false,
+      "expected": "required fields present: miner_uid, subnet_netuid, answer, confidence",
+      "actual": "5 incomplete sample(s)",
+      "detail": "sample 0 missing confidence; sample 1 missing confidence; sample 2 missing confidence; sample 3 missing confidence; sample 4 missing confidence"
+    },
+    {
+      "name": "numeric_range",
+      "passed": true,
+      "expected": "confidence within [0.0, 1.0]",
+      "actual": "0 out-of-range value(s)",
+      "detail": "all confidence values in range"
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "expected": "one distinct answer across samples",
+      "actual": "2 distinct answer(s)",
+      "detail": "The capital of France is Lyon. | The capital of France is Paris."
+    },
+    {
+      "name": "latency",
+      "passed": false,
+      "expected": "latency_ms <= 500.0",
+      "actual": "5 over-budget sample(s)",
+      "detail": "sample 0: 917.51 ms; sample 1: 1415.53 ms; sample 2: 960.86 ms; sample 3: 1053.05 ms; sample 4: 1039.19 ms"
+    },
+    {
+      "name": "error_rate",
+      "passed": true,
+      "expected": "error rate <= 0.0",
+      "actual": "0/5 errors (rate 0.00)",
+      "detail": "no errors"
+    }
+  ],
+  "score": {
+    "passed": 3,
+    "total": 6
+  },
+  "verdict": "FAIL",
+  "content_sha256": "c02c3f3487eab564ec34240e6a132fd8f92afd0a328e935921a329620bd7a426"
+}
